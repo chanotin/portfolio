@@ -1,222 +1,51 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>サービス一覧｜ポートフォリオ</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Noto Sans JP','Sora',sans-serif;
-  background:#0e0e16;color:#eeeef2;
-  font-size:18px;line-height:1.8;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit;text-decoration:none}
-::selection{background:rgba(16,185,129,0.25)}
-:root{
-  --g:#10b981;--g-dim:rgba(16,185,129,0.06);--g-border:rgba(16,185,129,0.18);
-  --bg:#0e0e16;--card:#161620;
-  --t1:#eeeef2;--t2:#a0a0b4;--t3:#5a5a6e;
-  --border:#1e1e2a;
-}
-
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:20px 48px;
-  display:flex;justify-content:space-between;align-items:center;
-  background:rgba(14,14,22,0.85);backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
-}
-.logo{font-family:'Sora';font-weight:700;font-size:18px;letter-spacing:-0.5px;color:var(--t2)}
-.logo span{color:var(--g)}
-.nav-links{display:flex;gap:32px;list-style:none}
-.nav-links a{font-family:'Sora';font-size:14px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--t3);transition:color 0.3s}
-.nav-links a:hover{color:var(--t1)}
-.nav-links a.active{color:var(--t1)}
-
-.wrap{max-width:1060px;margin:0 auto;padding:0 48px}
-.divider{height:1px;background:var(--border)}
-
-/* PAGE HERO */
-.page-hero{padding:140px 0 80px;text-align:center}
-.page-hero h1{font-family:'Sora';font-size:48px;font-weight:700;letter-spacing:-1px;margin-bottom:12px}
-.page-hero h1 .green{color:var(--g)}
-.page-hero p{font-size:18px;color:var(--t2)}
-
-/* SECTION */
-section{padding:80px 0 100px}
-.sec-head{margin-bottom:56px}
-.sec-label{font-family:'IBM Plex Mono';font-size:14px;color:var(--g);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
-.sec-title{font-family:'Sora';font-size:36px;font-weight:700;letter-spacing:-1px}
-
-/* SERVICE CARDS */
-.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.svc{border:1px solid var(--border);border-radius:10px;padding:36px 28px;transition:border-color 0.3s;display:flex;flex-direction:column}
-.svc:hover{border-color:var(--g-border)}
-.svc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
-.svc h3{font-family:'Sora';font-size:20px;font-weight:600}
-.svc-price{font-family:'IBM Plex Mono';font-size:14px;color:var(--g)}
-.svc p{font-size:16px;color:var(--t2);line-height:1.8;flex:1}
-.svc-del{margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
-.svc-del-title{font-family:'IBM Plex Mono';font-size:12px;color:var(--t3);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-.svc-del-list{font-size:15px;color:var(--t2)}
-.svc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.svc-tags span{font-family:'IBM Plex Mono';font-size:13px;color:var(--g);padding:4px 10px;background:var(--g-dim);border-radius:4px}
-
-/* FEATURED */
-.svc.feat{grid-column:1/-1;border-color:var(--g-border);background:var(--card)}
-.feat-badge{font-family:'IBM Plex Mono';font-size:14px;color:var(--g);margin-bottom:16px;letter-spacing:1px}
-.feat-inner{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.feat-right{display:flex;flex-direction:column;gap:12px}
-.feat-stat{display:flex;align-items:baseline;gap:8px}
-.feat-stat-val{font-family:'Sora';font-size:24px;font-weight:700;color:var(--g)}
-.feat-stat-label{font-size:16px;color:var(--t2)}
-
-/* CTA */
-.cta{text-align:center;padding:100px 48px}
-.cta h2{font-family:'Sora';font-size:32px;font-weight:700;margin-bottom:12px}
-.cta p{font-size:18px;color:var(--t2);margin-bottom:48px}
-.btn-g{
-  display:inline-block;padding:16px 40px;
-  background:var(--g);color:var(--bg);
-  font-family:'Sora';font-size:16px;font-weight:600;
-  border-radius:8px;border:none;cursor:pointer;transition:all 0.3s;
-}
-.btn-g:hover{opacity:0.9;transform:translateY(-1px)}
-.btn-o{
-  display:inline-block;padding:16px 40px;margin-left:12px;
-  background:transparent;color:var(--t1);
-  font-family:'Sora';font-size:16px;font-weight:600;
-  border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.3s;
-}
-.btn-o:hover{border-color:var(--g);color:var(--g)}
-
-footer{text-align:center;padding:32px;border-top:1px solid var(--border);font-size:14px;color:var(--t3)}
-
-.rv{opacity:0;transform:translateY(20px);transition:all 0.7s cubic-bezier(.22,1,.36,1)}
-.rv.vis{opacity:1;transform:translateY(0)}
-
-@media(max-width:768px){
-  .svc-grid{grid-template-columns:1fr}
-  .svc.feat{grid-column:auto}
-  .feat-inner{grid-template-columns:1fr}
-  nav{padding:16px 24px}.nav-links{gap:20px}.nav-links a{font-size:12px}
-  .wrap{padding:0 24px}
-  .page-hero h1{font-size:36px}
-}
-</style>
-</head>
-<body>
-<nav>
-  <a href="index.html" class="logo">CHANOTIN<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="index.html#results">Results</a></li>
-    <li><a href="index.html#ai">AI</a></li>
-    <li><a href="index.html#cases">Cases</a></li>
-    <li><a href="services.html" class="active">Services</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<div class="wrap">
-
-<div class="page-hero">
-  <h1><span class="green">Services</span></h1>
-  <p>EC成長からAI活用まで、データに基づく事業改善をサポートします。</p>
-</div>
-
-<div class="divider"></div>
-
-<section>
-  <div class="sec-head rv"><div class="sec-label">AI & Automation</div><h2 class="sec-title">生成AI活用・業務自動化</h2></div>
-  <div class="svc-grid">
-    <div class="svc feat rv">
-      <div class="feat-badge">★ Most Popular</div>
-      <div class="feat-inner">
-        <div>
-          <h3>生成AIで業務フロー自動化</h3>
-          <p>レポート作成・情報収集・文書生成など、繰り返し業務をAIパイプラインで自動化。Generator → Inspector → Fixer の品質管理サイクルで安定した出力品質を実現。</p>
-          <div class="svc-tags"><span>Claude / ChatGPT</span><span>Pipeline Design</span><span>GAS / API</span></div>
-        </div>
-        <div class="feat-right">
-          <div class="svc-price" style="font-size:16px">30,000円〜</div>
-          <div class="feat-stat"><span class="feat-stat-val">-87%</span><span class="feat-stat-label">レポート工数削減実績</span></div>
-          <div class="feat-stat"><span class="feat-stat-val">30+</span><span class="feat-stat-label">自動化コマンド構築済み</span></div>
-          <div class="svc-del"><div class="svc-del-title">Deliverables</div><div class="svc-del-list">自動化フロー設計書 / プロンプト一式 / テンプレート / 運用マニュアル</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="svc rv">
-      <div class="svc-top"><h3>SEO記事構成＋生成</h3><span class="svc-price">10,000円〜</span></div>
-      <p>SERP分析に基づく構成案から品質管理済みの記事生成まで。AI臭検知・出典チェック・EEAT補強含むパイプラインで制作。</p>
-      <div class="svc-del"><div class="svc-del-title">Deliverables</div><div class="svc-del-list">SERP分析レポート / 構成案 / 記事本文 / 検査レポート</div></div>
-      <div class="svc-tags"><span>SERP Analysis</span><span>EEAT</span><span>Pipeline</span></div>
-    </div>
-    <div class="svc rv">
-      <div class="svc-top"><h3>提案書・ドキュメント作成</h3><span class="svc-price">10,000円〜</span></div>
-      <p>営業提案書・業務マニュアル・SOP作成を生成AIで効率化。テンプレート設計と組み合わせた再現性のあるドキュメント運用。</p>
-      <div class="svc-del"><div class="svc-del-title">Deliverables</div><div class="svc-del-list">提案書テンプレート / SOP / マニュアル / プロンプト設計</div></div>
-      <div class="svc-tags"><span>Proposal</span><span>SOP</span><span>Template</span></div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section>
-  <div class="sec-head rv"><div class="sec-label">EC & Advertising</div><h2 class="sec-title">EC最適化・広告運用</h2></div>
-  <div class="svc-grid">
-    <div class="svc rv">
-      <div class="svc-top"><h3>EC分析 & KPIダッシュボード設計</h3><span class="svc-price">15,000円〜</span></div>
-      <p>売上構造を因数分解し、事業フェーズに合ったKPIツリーを設計。スプレッドシートでダッシュボードを構築。</p>
-      <div class="svc-del"><div class="svc-del-title">Deliverables</div><div class="svc-del-list">KPIツリー / ダッシュボード / 分析レポート</div></div>
-      <div class="svc-tags"><span>GA4</span><span>KPI Tree</span><span>Cohort</span></div>
-    </div>
-    <div class="svc rv">
-      <div class="svc-top"><h3>広告アカウント診断 & 改善設計</h3><span class="svc-price">15,000円〜</span></div>
-      <p>Meta / TikTok / Google広告のパフォーマンスを分析し改善施策を設計。クリエイティブ分析に基づくPDCA構築。</p>
-      <div class="svc-del"><div class="svc-del-title">Deliverables</div><div class="svc-del-list">診断レポート / 改善施策リスト / クリエイティブ改善案</div></div>
-      <div class="svc-tags"><span>Meta</span><span>TikTok</span><span>Google</span><span>A/B Test</span></div>
-    </div>
-    <div class="svc rv">
-      <div class="svc-top"><h3>CRM & リテンション設計</h3><span class="svc-price">15,000円〜</span></div>
-      <p>メール・LINE施策の設計と運用。LTV向上と解約率抑制に向けたコミュニケーション設計。</p>
-      <div class="svc-del"><div class="svc-del-title">Deliverables</div><div class="svc-del-list">CRM設計書 / 配信シナリオ / テンプレート / 効果測定フレーム</div></div>
-      <div class="svc-tags"><span>Email</span><span>LINE / Lstep</span><span>LTV</span></div>
-    </div>
-    <div class="svc rv">
-      <div class="svc-top"><h3>レポート設計 & 自動化</h3><span class="svc-price">10,000円〜</span></div>
-      <p>GA4とスプレッドシートを軸に、テンプレート設計から生成AI活用の自動化まで対応。</p>
-      <div class="svc-del"><div class="svc-del-title">Deliverables</div><div class="svc-del-list">レポートテンプレート / 自動化スクリプト / 運用ガイド</div></div>
-      <div class="svc-tags"><span>GA4</span><span>Spreadsheet</span><span>GenAI</span></div>
-    </div>
-  </div>
-</section>
-
-</div>
-
-<div class="divider" style="max-width:1060px;margin:0 auto"></div>
-
-<section class="cta" id="contact">
-  <div class="rv">
-    <div class="sec-label" style="text-align:center;margin-bottom:8px">Contact</div>
-    <h2>まずはお気軽にご相談ください</h2>
-    <p>ご要件に合わせて最適なプランをご提案します。初回ヒアリングは無料です。</p>
-    <div>
-      <a href="index.html" class="btn-g">ご相談の方法 →</a>
-      <a href="index.html" class="btn-o">← トップに戻る</a>
-    </div>
-  </div>
-</section>
-
-<footer>© 2026 Chanotin. All Rights Reserved.</footer>
-
-<script>
-const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');o.unobserve(e.target)}})},{threshold:0.1});
-document.querySelectorAll('.rv').forEach(el=>o.observe(el));
-</script>
-</body>
-</html>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>受けられる仕事｜広告・EC・SNS／AI業務効率化・ツール開発</title><meta name="description" content="フリーランスのマーケター。広告費 月1億円のGoogle・Meta広告運用、EC・TikTok Shopの運営、AIでの業務効率化とツール開発。1件あたり月20〜30時間、フルリモート。"><meta property="og:type" content="website"><meta property="og:title" content="広告・EC・SNS／AI業務効率化・ツール開発｜ポートフォリオ"><meta property="og:description" content="広告費 月1億円のGoogle・Meta広告運用、EC・TikTok Shop、AIでの業務効率化。1件あたり月20〜30時間・フルリモート。"><meta property="og:url" content="https://chanotin.github.io/portfolio/services.html"><meta name="twitter:card" content="summary"><style>@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Limelight&display=swap');
+*{box-sizing:border-box;min-width:0}body{margin:0;line-height:1.85}
+.hero-in,main,footer{max-width:960px;margin:0 auto;padding-left:24px;padding-right:24px}
+h1{margin:0}h2,h3{margin:0}p{margin:0 0 12px}ul{margin:0;padding-left:1.2em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.stat{position:relative;display:flex;flex-direction:column;gap:6px}.stat b{display:block}.stat small{display:block}
+.no{font-style:normal}.job{display:grid;grid-template-columns:11em 1fr;gap:16px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+.asks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:10px}
+.uses b{margin-right:10px}section{padding:56px 0 8px}h2 .en{display:block}
+@media(max-width:640px){.job{grid-template-columns:1fr;gap:2px}.tools,.asks{grid-template-columns:1fr}}
+:root{color-scheme:dark}
+body{font-family:"Zen Kaku Gothic New",sans-serif;color:#eee6d6;background:#0d0b0b;font-size:16px}
+.hero{padding:70px 0 80px;text-align:center;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 8%,rgba(255,220,150,.28),transparent 55%),
+ repeating-linear-gradient(90deg,#4a0b0e 0,#8e1a1f 28px,#b3262b 44px,#7a1418 62px,#4a0b0e 90px);}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,#0d0b0b)}
+.hero-in{position:relative;z-index:1;max-width:780px}
+.kicker{font-family:"Bebas Neue";letter-spacing:.5em;color:#f3d48a;font-size:20px}
+h1{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:clamp(36px,7vw,66px);line-height:1.25;color:#fff7e0;margin:18px auto 36px;padding:34px 30px;background:#141010;position:relative;
+ box-shadow:0 0 0 10px #141010,0 0 60px rgba(255,200,90,.35);
+ border:10px solid transparent;border-image:radial-gradient(circle,#ffe7a3 0 3px,#3b2a12 4px) 0 0 0 0 / 0;}
+h1{outline:12px dotted #ffd977;outline-offset:-2px;text-shadow:0 0 18px rgba(255,210,120,.55)}
+.h1b{display:block;font-size:.62em;margin-top:6px;letter-spacing:.04em}.tag{color:#fff3d1;font-weight:700;font-size:clamp(15px,2.2vw,19px);margin:0 0 8px}.meta{color:#f3d48a;font-family:"Zen Kaku Gothic New";letter-spacing:.12em;font-size:14px}
+.lead{text-align:left;margin:30px auto 0;max-width:660px;background:rgba(10,8,8,.82);padding:22px 26px;border:1px solid rgba(243,212,138,.35)}
+h2{font-size:22px;font-weight:900;margin-bottom:24px;text-align:center}
+h2 .en{font-family:"Limelight",cursive;color:#f3d48a;font-size:38px;letter-spacing:.08em;font-weight:400;line-height:1.1}
+.stat{background:#f3e7c9;color:#2a1a12;padding:24px 26px 20px 34px;
+ -webkit-mask:radial-gradient(circle 12px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 12px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+ border-left:0;background-image:linear-gradient(90deg,transparent 18px,rgba(140,30,30,.0) 18px),repeating-linear-gradient(0deg,transparent 0 8px,transparent 8px 16px)}
+.stat .no{font-family:"Bebas Neue";color:#a01c22;letter-spacing:.2em;font-size:16px}.stat .no::before{content:"TICKET No."}
+.stat b{font-family:"Bebas Neue","Zen Kaku Gothic New";font-weight:400;font-size:29px;line-height:1.05;color:#a01c22;white-space:nowrap}
+.stat small{color:#5e4a38;font-size:12px;border-top:1px dashed #b39a7a;padding-top:6px;margin-top:4px}
+.jobs{position:relative;background:#1a1616;padding:30px 30px;border-top:22px solid #050404;border-bottom:22px solid #050404;
+ border-image:repeating-linear-gradient(90deg,#050404 0 14px,#d9d0bd 14px 26px,#050404 26px 40px) 22}
+.job{padding:16px 0;border-bottom:1px solid #2e2828}.job:last-child{border:0}
+.when{font-family:"Bebas Neue";font-size:22px;letter-spacing:.08em;color:#f3d48a}.job h3{font-size:17px;margin-bottom:4px}
+.tool{background:linear-gradient(180deg,#1e1919,#141111);border:1px solid #3a2f2a;padding:22px 24px}.tool h3{color:#f3d48a;font-size:17px;margin-bottom:6px}.tool p{margin:0;font-size:15px;color:#d8cfbf}
+.asks li{text-align:center;padding:14px;border:1px solid #f3d48a;color:#fff3d1;font-weight:700}
+.uses{margin-top:18px;font-size:15px;text-align:center;color:#ddd3c2;max-width:760px;margin-left:auto;margin-right:auto}.uses b{color:#f3d48a;display:block;font-family:"Bebas Neue";letter-spacing:.3em;font-size:18px}
+footer{text-align:center;padding:70px 24px 80px;color:#b3a794;font-size:13px}.fit{color:#f3d48a;font-size:14px;margin:6px 0 0;border-top:1px dashed rgba(243,212,138,.4);padding-top:12px}.contact{text-align:center}.contact p{display:inline-block;background:#f3e7c9;color:#2a1a12;font-weight:700;padding:20px 28px;border:2px dashed #a01c22;max-width:640px}
+@media(max-width:640px){.hero h1{padding:26px 14px}.h1b{font-size:.5em}.stat b{font-size:32px}}
+footer::before{content:"THE END";display:block;font-family:"Limelight";font-size:34px;color:#f3d48a;margin-bottom:12px}</style><style>.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}.svc .tool p+p{margin-top:8px;color:#f3d48a;font-size:14px}.back{text-align:center;margin-top:28px}.back a{color:#f3d48a}@media(max-width:640px){.svc{grid-template-columns:1fr}}</style></head><body class="t-cinema"><header class="hero" style="padding-bottom:60px"><div class="hero-in"><p class="kicker" aria-hidden="true">NOW BOOKING</p>
+<h1>受けられる仕事</h1><p class="meta">フリーランスのマーケター／東京・フルリモート／1件あたり月20〜30時間</p></div></header><main>
+<section><h2><span class="en" aria-hidden="true">Program</span>4つの仕事</h2><div class="svc"><div class="tool"><h3>広告の運用と見直し</h3><p>Google・Meta・TikTok広告の運用と見直しをします。代理店に任せている広告の見直しも受けます。</p><p>実績：広告費 月1億円のGoogle・Meta広告をチームで運用</p></div><div class="tool"><h3>EC・TikTok Shopの運営</h3><p>商品ページ、LIVEの企画と台本、クリエイターとの連携、TikTok広告まで。</p><p>実績：担当した1社のTikTok Shop LIVEで、月のGMVを0から200万円に</p></div><div class="tool"><h3>SNS運用とGoogleマップ（MEO）</h3><p>SNSの運用と、Google口コミ・Googleマップの見直しをします。</p><p>実績：Google口コミの施策で、Googleマップ経由の売上+30%</p></div><div class="tool"><h3>手作業をAIに任せる仕組みづくり</h3><p>今お使いのExcelやGoogleを活かして、手作業をAIに任せる形にします。引き継ぎ資料をつけてお渡しします。</p><p>実績：相場データ約3.7万件のデータベースと管理アプリを作り、先方のエンジニアに引き継ぎ</p></div></div></section>
+<section><h2><span class="en" aria-hidden="true">How it works</span>進め方と条件</h2>
+<p class="uses"><b>進め方</b>最初の2週間で、今の数字と作業を見せていただき、変えるところを3つに絞ってお出しします。そのあとは週1回の定例で、ほかはチャットで進めます。</p>
+<p class="uses"><b>条件</b>1件あたり月20〜30時間。報酬は、上限時間を決めた月額でも時間単価でもご相談できます（税別）。打ち合わせも稼働に含めます。適格請求書発行事業者です。今の業務委託先と同じ業界のお仕事はお受けしていません。</p></section>
+<section class="contact"><h2><span class="en" aria-hidden="true">Tickets</span>ご相談</h2><p>ご相談は、このページを開いた複業クラウド・ITプロパートナーズのメッセージからお送りください。</p><p class="back" style="background:none;border:0;display:block;max-width:none;padding:0"><a href="index.html">← 実績と職歴を見る</a></p></section></main>
+<footer><p>会社名は守秘のため業種で書いています。面談で、お話しできる範囲でお伝えします。</p></footer></body></html>
